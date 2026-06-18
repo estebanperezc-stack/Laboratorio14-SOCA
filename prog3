@@ -1,0 +1,42 @@
+#!/bin/bash
+
+opcion=0
+
+# El bucle se repite mientras la opción NO sea 4
+while [ $opcion -ne 4 ]; do
+    echo "========================================="
+    echo "              MENÚ PRINCIPAL             "
+    echo "========================================="
+    echo "1. Listar paquetes con la palabra python"
+    echo "2. ¿Cuántos archivos y carpetas tiene /etc?"
+    echo "3. Listar los usuarios del sistema"
+    echo "4. Salir"
+    echo -n "Seleccione una opción: "
+    read opcion
+
+    echo " " # Espacio en blanco para que se vea ordenado
+
+    case $opcion in
+        1)
+            echo "📦 Listando paquetes de python..."
+            dpkg -l | grep python
+            ;;
+        2)
+            echo "📂 Cantidad de archivos y carpetas en /etc:"
+            # Listamos todo lo de /etc y contamos las líneas con wc -l
+            ls -1 /etc | wc -l
+            ;;
+        3)
+            echo "👥 Usuarios creados en el sistema:"
+            # Leemos el archivo de usuarios y extraemos solo la primera columna (los nombres)
+            cat /etc/passwd | cut -d: -f1
+            ;;
+        4)
+            echo "👋 Saliendo del programa..."
+            ;;
+        *)
+            echo "❌ Opción no válida. Intente de nuevo."
+            ;;
+    esac
+    echo " "
+done

@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# Variables para guardar la suma y los números
+suma=0
+numeros=""
+
+echo "A continuación, ingrese 10 números uno por uno:"
+
+# Bucle para pedir 10 números
+for i in {1..10}
+do
+    echo -n "Ingrese el número $i: "
+    read num
+    # Guardamos el número en la lista
+    numeros="$numeros $num"
+    # Sumamos el número ingresado a la suma total
+    suma=$((suma + num))
+done
+
+echo "---------------------------------"
+echo "Los números ingresados fueron:$numeros"
+echo "La suma total de estos números es: $suma"

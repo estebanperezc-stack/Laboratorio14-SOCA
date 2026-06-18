@@ -1,0 +1,14 @@
+
+#!/bin/bash
+
+# Pedir la edad al usuario
+echo -n "Ingrese su edad: "
+read edad
+
+# Evaluar si es mayor o igual a 18
+if [ "$edad" -ge 18 ]; then
+    echo "Soy mayor de edad"
+else
+    echo "Soy menor de edad"
+fi
+

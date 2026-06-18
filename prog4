@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# Pedimos el nombre del archivo a buscar
+echo -n "Ingrese el nombre del archivo a buscar: "
+read archivo
+
+# Verificamos si existe (-e significa "exists")
+if [ -e "$archivo" ]; then
+    echo "Archivo existente"
+else
+    echo "Archivo no existente"
+fi
+
